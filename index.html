@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jens Salsa — Sprecher</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --bg:#15130f;
+    --panel:#1e1a14;
+    --panel-hi:#241f18;
+    --hairline:rgba(200,155,60,0.16);
+    --brass:#c89b3c;
+    --brass-soft:#8f7434;
+    --ember:#e15b3e;
+    --text:#f3ecdd;
+    --text-muted:#a99c82;
+    --radius:2px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Work Sans',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(200,155,60,0.08), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 40%, rgba(225,91,62,0.05), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--brass);color:#15130f;}
+
+  :focus-visible{
+    outline:2px solid var(--brass);
+    outline-offset:3px;
+  }
+
+  /* Header */
+  header{
+    position:relative;
+    z-index:10;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1.4rem 1.75rem;
+    border-bottom:1px solid var(--hairline);
+  }
+
+  .wordmark{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+
+  .on-air{
+    display:inline-flex;
+    align-items:center;
+    gap:0.55rem;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .rec-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:#3ddc84;
+    box-shadow:0 0 8px rgba(61,220,132,0.75);
+    animation:blink 2.6s ease-in-out infinite;
+  }
+
+  @keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:0.35;}
+  }
+
+  main{
+    position:relative;
+    z-index:10;
+    max-width:920px;
+    margin:0 auto;
+    padding:0 1.75rem;
+  }
+
+  /* Hero */
+  .hero{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:2.5rem;
+    align-items:center;
+    padding:4rem 0 3.5rem;
+  }
+
+  .reel-frame{
+    position:relative;
+    width:220px;
+    height:220px;
+    margin:0 auto;
+  }
+
+  .reel-frame svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    animation:spin 60s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reel-frame svg{animation:none;}
+    .rec-dot{animation:none;}
+  }
+
+  @keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+  }
+
+  .portrait{
+    position:absolute;
+    inset:22px;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid var(--brass);
+    background:#0f0d0a;
+    transition:border-color 2.4s ease, box-shadow 2.4s ease;
+  }
+
+  .portrait img{
+    position:absolute;
+    inset:0;
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+
+  .portrait .alt{
+    opacity:0;
+    transition:opacity 2.8s ease;
+  }
+
+  .portrait.is-lit{
+    border-color:var(--live-accent, var(--brass));
+    box-shadow:0 0 26px color-mix(in srgb, var(--live-accent, var(--brass)) 45%, transparent);
+  }
+
+  .portrait[data-active-morph="vampir"] .alt-vampir{
+    opacity:1;
+  }
+
+  .portrait[data-active-morph="charakter"] .alt-charakter{
+    opacity:1;
+  }
+
+  .portrait[data-active-morph="elearning"] .alt-elearning{
+    opacity:1;
+  }
+
+  .portrait[data-active-morph="werbespot"] .alt-werbespot{
+    opacity:1;
+  }
+
+  .hero-copy{text-align:center;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:0.9rem;
+  }
+
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:2.5rem;
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin-bottom:1.1rem;
+  }
+
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--brass);
+  }
+
+  .subtitle{
+    color:var(--text-muted);
+    font-size:1.05rem;
+    max-width:36ch;
+    margin:0 auto;
+  }
+
+  /* Meter row */
+  .meter{
+    display:flex;
+    justify-content:center;
+    gap:4px;
+    margin-top:2rem;
+    height:26px;
+    align-items:flex-end;
+  }
+
+  .meter span{
+    width:4px;
+    background:var(--brass-soft);
+    border-radius:1px;
+    animation:idle 3.4s ease-in-out infinite;
+  }
+
+  .meter span:nth-child(1){height:30%;animation-delay:0s;}
+  .meter span:nth-child(2){height:55%;animation-delay:.2s;}
+  .meter span:nth-child(3){height:80%;animation-delay:.4s;background:var(--brass);}
+  .meter span:nth-child(4){height:45%;animation-delay:.6s;}
+  .meter span:nth-child(5){height:65%;animation-delay:.8s;}
+  .meter span:nth-child(6){height:35%;animation-delay:1s;}
+  .meter span:nth-child(7){height:50%;animation-delay:1.2s;}
+
+  @keyframes idle{
+    0%,100%{opacity:0.5;transform:scaleY(0.7);}
+    50%{opacity:1;transform:scaleY(1);}
+  }
+
+  /* Section labels */
+  .section-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+    margin-bottom:1.6rem;
+  }
+
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--hairline);
+  }
+
+  section{margin-bottom:4rem;}
+
+  /* Demo tracks */
+  .tracklist{
+    border-top:1px solid var(--hairline);
+  }
+
+  .track{
+    display:grid;
+    grid-template-columns:2.4rem 1fr;
+    gap:1.1rem;
+    padding:1.4rem 0;
+    border-bottom:1px solid var(--hairline);
+    --accent:var(--brass);
+  }
+
+  .track-num{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--brass-soft);
+    font-size:0.95rem;
+    padding-top:0.15rem;
+  }
+
+  .track-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.15rem;
+    margin-bottom:0.2rem;
+  }
+
+  .track-desc{
+    color:var(--text-muted);
+    font-size:0.9rem;
+    margin-bottom:0.9rem;
+  }
+
+  .eq{
+    display:inline-flex;
+    align-items:flex-end;
+    gap:3px;
+    height:16px;
+    margin-right:0.7rem;
+    vertical-align:middle;
+  }
+
+  .eq span{
+    width:3px;
+    background:var(--brass-soft);
+    border-radius:1px;
+    height:30%;
+    transition:height .15s ease;
+  }
+
+  .track.is-playing .eq span{
+    background:var(--accent);
+    animation:eqbounce 0.9s ease-in-out infinite;
+  }
+
+  .track.is-playing .eq span:nth-child(1){animation-delay:0s;}
+  .track.is-playing .eq span:nth-child(2){animation-delay:.15s;}
+  .track.is-playing .eq span:nth-child(3){animation-delay:.3s;}
+  .track.is-playing .eq span:nth-child(4){animation-delay:.1s;}
+
+  @keyframes eqbounce{
+    0%,100%{height:20%;}
+    50%{height:100%;}
+  }
+
+  audio{
+    width:100%;
+    height:36px;
+    filter:invert(0.9) sepia(0.15) saturate(0.6) hue-rotate(-10deg);
+    border-radius:var(--radius);
+  }
+
+  audio:focus-visible{outline-offset:4px;}
+
+  .player-frame{
+    border:1px solid transparent;
+    border-radius:6px;
+    padding:3px;
+    transition:border-color .4s ease, box-shadow .4s ease;
+  }
+
+  .track.is-playing .player-frame{
+    border-color:var(--accent);
+    box-shadow:0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  /* Contact */
+  .patch{
+    background:var(--panel);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    padding:2.4rem 1.75rem;
+    text-align:center;
+  }
+
+  .patch h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.6rem;
+    margin-bottom:0.8rem;
+  }
+
+  .patch p{
+    color:var(--text-muted);
+    max-width:42ch;
+    margin:0 auto 2rem;
+    font-size:0.95rem;
+  }
+
+  .jacks{
+    display:flex;
+    flex-direction:column;
+    gap:0.85rem;
+    max-width:340px;
+    margin:0 auto;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.6rem;
+    padding:0.95rem 1.6rem;
+    border-radius:30px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.82rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+
+  .btn-primary{
+    background:linear-gradient(135deg,var(--brass),#a97e2c);
+    color:#15130f;
+    font-weight:600;
+    box-shadow:0 8px 24px rgba(200,155,60,0.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,155,60,0.4);}
+
+  .btn-secondary{
+    background:transparent;
+    border:1px solid rgba(243,236,221,0.25);
+    color:var(--text);
+  }
+  .btn-secondary:hover{border-color:var(--text);background:rgba(243,236,221,0.05);}
+
+  footer a{color:inherit;text-underline-offset:3px}
+  footer a:hover{color:var(--brass)}
+  footer{
+    text-align:center;
+    padding:2.5rem 1.75rem 3rem;
+    color:var(--text-muted);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    position:relative;
+    z-index:10;
+  }
+
+  @media (min-width:720px){
+    .hero{
+      grid-template-columns:220px 1fr;
+      text-align:left;
+      padding:5.5rem 0 4.5rem;
+    }
+    .hero-copy{text-align:left;}
+    .subtitle{margin:0;}
+    h1{font-size:3.1rem;}
+    .meter{justify-content:flex-start;}
+    .jacks{flex-direction:row;max-width:none;justify-content:center;}
+    .track{grid-template-columns:3rem 1fr;}
+  }
+  /* Trackliste: wartend orange, aktiv cyan */
+  .player-frame{border-color:rgba(255,181,74,.55)}
+  .track.is-playing .player-frame{border-color:#5fe3ff;box-shadow:0 0 0 3px rgba(95,227,255,.12),0 0 18px rgba(95,227,255,.35)}
+
+
+  /* ===== Bilder-Karussell ===== */
+  .carousel{position:relative}
+  .car-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    padding-bottom:.4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .car-track::-webkit-scrollbar{display:none}
+  .car-slide{flex:0 0 86%;scroll-snap-align:center;margin:0}
+  .car-media{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:var(--panel);
+    border:1px solid var(--hairline)}
+  .car-media img,.car-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .car-ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.5rem;
+    background:repeating-linear-gradient(135deg,var(--panel) 0 18px,var(--panel-hi) 18px 36px);
+    font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.08em;color:var(--text-muted)}
+  .car-ph b{display:block;font-size:1.6rem;color:var(--brass-soft);margin-bottom:.5rem}
+  .car-badge{position:absolute;left:.7rem;top:.7rem;font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.12em;
+    text-transform:uppercase;background:rgba(21,19,15,.75);color:var(--text);padding:.3rem .55rem;border-radius:2px;display:flex;gap:.4rem;align-items:center}
+  .car-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 6px rgba(225,91,62,.8)}
+  .car-slide figcaption{font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.04em;color:var(--text-muted);margin-top:.7rem}
+  .car-slide figcaption span{color:var(--brass);margin-right:.6rem}
+  .car-nav{display:flex;align-items:center;justify-content:space-between;margin-top:1rem}
+  .car-dots{display:flex;gap:.45rem}
+  .car-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(243,236,221,.2);transition:all .25s}
+  .car-dots button[aria-current="true"]{background:var(--brass);width:22px;border-radius:4px}
+  .car-arrows{display:flex;gap:.5rem}
+  .car-arrows button{width:42px;height:42px;border-radius:50%;cursor:pointer;background:transparent;color:var(--text);
+    border:1px solid rgba(243,236,221,.25);font-size:1rem;transition:border-color .2s,color .2s}
+  .car-arrows button:hover{border-color:var(--brass);color:var(--brass)}
+  .car-arrows button:disabled{opacity:.3;cursor:default;border-color:rgba(243,236,221,.25);color:var(--text)}
+  @media (min-width:720px){ .car-slide{flex-basis:62%} }
+  .ai-note{margin:-.3rem 0 1.5rem;font-size:.82rem;line-height:1.6;color:var(--text-muted);
+    padding-left:.9rem;border-left:2px solid var(--brass-soft)}
+  .studio-info{list-style:none;display:flex;flex-direction:column;align-items:center;gap:.45rem;margin:-1rem auto 2rem;text-align:left;
+    font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.04em;color:var(--text)}
+  .studio-info li{display:flex;align-items:center;gap:.5rem}
+  .studio-info li::before{content:"";flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--brass)}
+  /* ===== Kompakter Kalender im Hero ===== */
+  .hero-copy{min-width:0}
+  .hero-tools{display:grid;grid-template-columns:1fr;gap:.8rem;margin-top:.35rem;align-items:start}
+  .hero-tools .meter{margin-top:.5rem}
+  #verfuegbarkeit{min-width:0;margin:0;text-align:left;width:100%;max-width:448px;justify-self:center}
+  .booking-panel{padding:.35rem .4rem;background:rgba(30,26,20,.65);border:1px solid var(--hairline);border-radius:var(--radius)}
+  .booking-header{display:flex;justify-content:space-between;align-items:center;gap:.35rem;flex-wrap:wrap}
+  #booking-heading{font:600 .61rem 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin:0}
+  .booking-hint{font-size:.64rem;line-height:1.25;color:var(--text-muted);margin:.18rem 0 .25rem}
+  .booking-note{font-size:.58rem;line-height:1.2;color:var(--text-muted);margin:.2rem 0 0}
+  .booking-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:0}
+  .booking-month{min-width:0}
+  .booking-month h3{font:600 .64rem 'IBM Plex Mono',monospace;color:var(--text);text-align:center;margin:0 0 .15rem;white-space:nowrap;line-height:1.2}
+  .booking-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:10px repeat(6,16px);gap:1px;user-select:none;-webkit-user-select:none}
+  .booking-weekday{font: .53rem 'IBM Plex Mono',monospace;color:var(--text-muted);text-align:center;line-height:10px}
+  .booking-day{min-width:0;min-height:16px;display:grid;place-items:center;position:relative;padding:0;border:1px solid transparent;border-radius:2px;font: .64rem 'IBM Plex Mono',monospace;line-height:1;cursor:pointer;touch-action:manipulation;user-select:none}
+  .booking-day[data-state="free"]{background:#294936;color:#ddf0de;border-color:#41684d}
+  .booking-day[data-state="busy"]{background:#512d2b;color:#f5c2ba;border-color:#75413a;cursor:not-allowed;text-decoration:line-through}
+  .booking-day[data-state="past"]{background:#24211c;color:#a99c82;cursor:default}
+  .booking-day[aria-pressed="true"]{background:var(--brass);color:#15130f;border-color:#edc76e;font-weight:600;box-shadow:inset 0 0 0 1px #15130f}
+  .booking-day[data-state="free"]:hover{border-color:var(--brass)}
+  .booking-day .day-symbol{display:none}
+  .booking-legend{display:flex;gap:.25rem .4rem;flex-wrap:wrap;font-size:.57rem;color:var(--text-muted);line-height:1.15}
+  .booking-legend span{display:inline-flex;align-items:center;gap:.18rem}
+  .booking-key{display:inline-grid;place-items:center;width:.65rem;height:.65rem;border-radius:2px;font: .55rem 'IBM Plex Mono',monospace}
+  .booking-key.free{background:#294936;color:#ddf0de}
+  .booking-key.busy{background:#512d2b;color:#f5c2ba}
+  .booking-key.selected{background:var(--brass);color:#15130f}
+  .booking-footer{display:flex;align-items:center;justify-content:space-between;gap:.3rem;border-top:1px solid var(--hairline);padding-top:.25rem;margin-top:.3rem;min-height:26px}
+  #booking-status{font: .61rem 'IBM Plex Mono',monospace;color:var(--text);flex:1;min-width:0;line-height:1.25}
+  #booking-status.is-error{color:#f5c2ba}
+  #booking-reset{font: .7rem 'IBM Plex Mono',monospace;color:var(--text-muted);border:1px solid var(--hairline);border-radius:3px;background:transparent;padding:.15rem .3rem;cursor:pointer;flex:none}
+  #booking-reset:hover{color:var(--text);border-color:var(--brass)}
+  #booking-reset[hidden],#booking-email-direct[hidden]{display:none}
+  #booking-email-direct{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;color:#15130f;background:var(--brass);border:1px solid var(--brass);border-radius:20px;padding:.3rem .55rem;font:600 .59rem 'IBM Plex Mono',monospace;line-height:1.25;text-decoration:none}
+  #booking-email-direct:hover{background:#e5b751}
+  #email-booking.has-booking{border-color:var(--brass);color:var(--brass);font-weight:600}
+  #booking-contact-summary{margin:0 auto .85rem;color:var(--brass);font-size:.85rem}
+  #booking-contact-summary[hidden]{display:none}
+  @media(min-width:900px){
+    .hero{padding-bottom:0;margin-bottom:1.2rem;align-items:start}
+    .hero .reel-frame{margin-top:2.55rem}
+    .hero-tools{grid-template-columns:minmax(52px,1fr) minmax(0,448px);gap:1rem;margin-top:0}
+    .hero-tools .meter{margin-top:2rem;justify-content:flex-start}
+    #verfuegbarkeit{justify-self:end}
+  }
+  @media(max-width:899px){
+    .hero{margin-bottom:2rem;padding-bottom:1rem}
+    main > #verfuegbarkeit{margin:0 auto 2.5rem;width:100%;max-width:448px}
+    .booking-panel{padding:.65rem}
+    #booking-heading{font-size:.7rem}
+    .booking-hint,.booking-note{font-size:.7rem}
+    .booking-legend{font-size:.65rem}
+    .booking-months{grid-template-columns:repeat(3,minmax(235px,1fr));overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:.2rem 0 .4rem;gap:.75rem}
+    .booking-month{scroll-snap-align:start}
+    .booking-month h3{font-size:.82rem;margin-bottom:.3rem}
+    .booking-grid{grid-template-rows:18px repeat(6,32px);gap:2px}
+    .booking-weekday{font-size:.7rem;line-height:18px}
+    .booking-day{min-height:32px;font-size:.78rem}
+    .booking-footer{flex-wrap:wrap;min-height:36px}
+    #booking-status{font-size:.72rem;flex:1 1 100%}
+    #booking-reset,#booking-email-direct{min-height:32px;font-size:.73rem}
+  }
+  @media(prefers-reduced-motion:reduce){.booking-months{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark">Jens Salsa</div>
+  <div class="on-air"><span class="rec-dot"></span>Verfügbar für Projekte</div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="reel-frame">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="106" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+        <g stroke="var(--brass-soft)" stroke-width="1.4" opacity="0.55">
+          <line x1="110" y1="6" x2="110" y2="20"/>
+          <line x1="110" y1="200" x2="110" y2="214"/>
+          <line x1="6" y1="110" x2="20" y2="110"/>
+          <line x1="200" y1="110" x2="214" y2="110"/>
+          <line x1="34" y1="34" x2="44" y2="44"/>
+          <line x1="176" y1="176" x2="186" y2="186"/>
+          <line x1="34" y1="186" x2="44" y2="176"/>
+          <line x1="176" y1="44" x2="186" y2="34"/>
+        </g>
+      </svg>
+      <div class="portrait" id="heroPortrait">
+        <img class="base" src="profile.jpeg" alt="Jens Salsa, Sprecher">
+        <img class="alt alt-elearning" src="profile-elearning.jpg" alt="" aria-hidden="true">
+        <img class="alt alt-charakter" src="profile-charakter.jpg" alt="" aria-hidden="true">
+        <img class="alt alt-werbespot" src="profile-werbespot.jpg" alt="" aria-hidden="true">
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <div class="eyebrow">Stimme · Aufnahme · Charakter</div>
+      <h1>Die Stimme hinter<br><em>deiner Geschichte.</em></h1>
+      <p class="subtitle">Die unspektakuläre Stimme — warm, präzise, ohne Effekthascherei. Für alles, was gehört werden will.</p>
+      <div class="hero-tools">
+        <div class="meter" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <section id="verfuegbarkeit" aria-labelledby="booking-heading">
+          <div class="booking-panel">
+            <div class="booking-header">
+              <h2 id="booking-heading">Verfügbarkeit</h2>
+              <div class="booking-legend" aria-label="Kalenderlegende">
+                <span><i class="booking-key free" aria-hidden="true">✓</i> Frei</span>
+                <span><i class="booking-key busy" aria-hidden="true">×</i> Belegt</span>
+                <span><i class="booking-key selected" aria-hidden="true">✓</i> Auswahl</span>
+              </div>
+            </div>
+            <p class="booking-hint" id="booking-hint">Zeitraum ziehen oder Anfang und Ende wählen.</p>
+            <div class="booking-months" id="booking-months" aria-describedby="booking-hint" aria-label="Kalender für drei Monate"></div>
+            <div class="booking-footer">
+              <div id="booking-status" role="status" aria-live="polite">Zeitraum auswählen</div>
+              <button id="booking-reset" type="button" aria-label="Auswahl löschen" title="Auswahl löschen" hidden>×</button>
+              <a id="booking-email-direct" hidden>E-Mail &amp; Buchungsanfrage</a>
+            </div>
+            <p class="booking-note" id="booking-note">Unverbindliche Terminanfrage – keine automatische Buchung.</p>
+            <noscript><p class="booking-note">Für die Datumsauswahl ist JavaScript erforderlich. E-Mail-Kontakt siehe unten.</p></noscript>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="hoerproben">
+    <div class="section-label">Hörproben</div>
+    <p class="ai-note">Die Hörproben dürfen gern angehört und zur Beurteilung meiner Stimme weitergegeben werden. Eine Nutzung zum Training von KI-Systemen oder zum Klonen meiner Stimme ist nicht gestattet. Meine Stimme gibt es nur von mir.</p>
+    <div class="tracklist">
+
+      <div class="track" style="--accent:#c1443a">
+        <div class="track-num">A1</div>
+        <div>
+          <div class="track-title"><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>Hörbuch</div>
+          <div class="track-desc">Warm und fesselnd für lange Erzählungen</div>
+          <div class="player-frame">
+          <audio controls preload="none" data-track data-morph="werbespot">
+            <source src="demos/demo-hoerbuch.mp3" type="audio/mpeg">
+            Ihr Browser unterstützt kein Audio-Element.
+          </audio>
+          </div>
+        </div>
+      </div>
+
+      <div class="track" style="--accent:#5b84a3">
+        <div class="track-num">A2</div>
+        <div>
+          <div class="track-title"><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>Hörspiel</div>
+          <div class="track-desc">Figuren, Szenen und Dialoge mit Charakter</div>
+          <div class="player-frame">
+          <audio controls preload="none" data-track data-morph="elearning">
+            <source src="demos/demo-hoerspiel.mp3" type="audio/mpeg">
+            Ihr Browser unterstützt kein Audio-Element.
+          </audio>
+          </div>
+        </div>
+      </div>
+
+      <div class="track" style="--accent:#4f9e8f">
+        <div class="track-num">A3</div>
+        <div>
+          <div class="track-title"><span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>Charakterstimme</div>
+          <div class="track-desc">Vielseitig für Games und Animationen</div>
+          <div class="player-frame">
+          <audio controls preload="none" data-track data-morph="charakter">
+            <source src="demos/demo-charakter.mp3" type="audio/mpeg">
+            Ihr Browser unterstützt kein Audio-Element.
+          </audio>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="galerie">
+    <div class="section-label">Hinter den Kulissen</div>
+    <div class="carousel" id="carousel">
+      <div class="car-track" id="carTrack" tabindex="0" aria-label="Bildergalerie, mit Pfeiltasten blättern"></div>
+      <div class="car-nav">
+        <div class="car-dots" id="carDots"></div>
+        <div class="car-arrows">
+          <button id="carPrev" aria-label="Vorheriges Bild">←</button>
+          <button id="carNext" aria-label="Nächstes Bild">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="section-label">Kontakt</div>
+    <div class="patch">
+      <h2>Kanal öffnen</h2>
+      <p>Bereit, deinem Projekt eine professionelle Stimme zu geben? Kostenloses Erstgespräch oder direkt per E-Mail.</p>
+      <ul class="studio-info" aria-label="Studio">
+        <li>Eigene Sprecherkabine in Hamburg</li>
+        <li>Remote-Regie in Studioqualität per Zoom, Teams &amp; Co.</li>
+        <li>Lieferung als WAV</li>
+      </ul>
+      <div id="booking-contact-summary" role="status" hidden></div>
+      <div class="jacks">
+        <a id="email-booking" href="#" class="btn btn-primary">E-Mail schreiben</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Jens Salsa — Sprecher · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+
+<script>
+  // Equalizer reacts to actual playback state of each demo, not just decoration.
+  var portrait = document.getElementById('heroPortrait');
+  var activeAudio = null;
+
+  document.querySelectorAll('audio[data-track]').forEach(function(audio){
+    var track = audio.closest('.track');
+
+    audio.addEventListener('play', function(){
+      track.classList.add('is-playing');
+      // solo behavior: pause any other demo so only this one plays
+      document.querySelectorAll('audio[data-track]').forEach(function(other){
+        if(other !== audio && !other.paused){ other.pause(); }
+      });
+      activeAudio = audio;
+      var accent = getComputedStyle(track).getPropertyValue('--accent').trim();
+      portrait.style.setProperty('--live-accent', accent);
+      portrait.classList.add('is-lit');
+      if(audio.dataset.morph){
+        portrait.dataset.activeMorph = audio.dataset.morph;
+      }
+    });
+
+    function clearIfActive(){
+      track.classList.remove('is-playing');
+      if(activeAudio === audio){
+        activeAudio = null;
+        portrait.classList.remove('is-lit');
+        delete portrait.dataset.activeMorph;
+      }
+    }
+
+    audio.addEventListener('pause', clearIfActive);
+    audio.addEventListener('ended', clearIfActive);
+  });
+</script>
+
+<script>
+  /* ===== Bilder-Karussell =====
+     Fotos und Videos in den Ordner "galerie/" legen und hier eintragen.
+     type: "image" oder "video" – Videos laufen stumm in Schleife, sobald sie sichtbar sind. */
+  var GALERIE = [
+    { type:"image", src:"galerie/01.jpg", caption:"Das Studio" },
+    { type:"image", src:"galerie/02.jpg", caption:"Arturia KeyLab 49" }
+  ];
+
+  (function(){
+    var track=document.getElementById('carTrack'), dots=document.getElementById('carDots');
+    var prev=document.getElementById('carPrev'), next=document.getElementById('carNext');
+    if(!track || !GALERIE.length) return;
+
+    function placeholder(media, item, i){
+      media.innerHTML='<div class="car-ph"><div><b>'+(item.type==='video'?'▶':'◐')+'</b>'+(item.type==='video'?'Video':'Foto')+' folgt<br>'+item.src+'</div></div>';
+    }
+    GALERIE.forEach(function(item,i){
+      var fig=document.createElement('figure'); fig.className='car-slide';
+      fig.setAttribute('aria-label',(i+1)+' von '+GALERIE.length);
+      var media=document.createElement('div'); media.className='car-media';
+      var el;
+      if(item.type==='video'){
+        el=document.createElement('video'); el.muted=true; el.loop=true; el.playsInline=true; el.preload='metadata';
+        el.setAttribute('aria-label',item.caption);
+      } else {
+        el=document.createElement('img'); el.loading='lazy'; el.alt=item.caption||'';
+      }
+      el.addEventListener('error',function(){ placeholder(media,item,i); });
+      el.src=item.src; media.appendChild(el);
+      if(item.type==='video'){ var b=document.createElement('span'); b.className='car-badge'; b.textContent='Video'; media.appendChild(b); }
+      fig.appendChild(media);
+      var cap=document.createElement('figcaption');
+      cap.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+(item.caption||'');
+      fig.appendChild(cap); track.appendChild(fig);
+      var d=document.createElement('button'); d.setAttribute('aria-label','Bild '+(i+1));
+      d.onclick=function(){ go(i); }; dots.appendChild(d);
+    });
+    var slides=track.children, current=0;
+    function go(i){ i=Math.max(0,Math.min(slides.length-1,i)); var s=slides[i];
+      track.scrollTo({left:s.offsetLeft-(track.clientWidth-s.clientWidth)/2, behavior:'smooth'}); }
+    function update(){
+      var mid=track.scrollLeft+track.clientWidth/2, best=0, bd=1e9;
+      for(var i=0;i<slides.length;i++){ var c=slides[i].offsetLeft+slides[i].clientWidth/2, dd=Math.abs(c-mid); if(dd<bd){bd=dd;best=i;} }
+      current=best;
+      [].forEach.call(dots.children,function(d,i){ d.setAttribute('aria-current', i===best?'true':'false'); });
+      prev.disabled=best===0; next.disabled=best===slides.length-1;
+      // nur das sichtbare Video läuft
+      [].forEach.call(slides,function(s,i){ var v=s.querySelector('video'); if(!v) return;
+        if(i===best){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); });
+    }
+    var t; track.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(update,80); });
+    prev.onclick=function(){ go(current-1); }; next.onclick=function(){ go(current+1); };
+    track.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();go(current+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);} });
+    window.addEventListener('resize',function(){ go(current); });
+    update();
+  })();
+</script>
+
+<script>
+  /* ===== Responsiver Kalenderstandort =====
+     Ein Kalender, zwei Positionen: auf schmalen Displays vor Kontakt.
+     Der bestehende DOM-Knoten wird verschoben, damit Auswahl und Events erhalten bleiben. */
+  (function(){
+    const calendar = document.getElementById('verfuegbarkeit');
+    const desktopHome = document.querySelector('.hero-tools');
+    const contact = document.getElementById('kontakt');
+    const mobile = window.matchMedia('(max-width: 899px)');
+
+    function positionCalendar(){
+      const focus = calendar.contains(document.activeElement) ? document.activeElement : null;
+      if(mobile.matches){
+        if(calendar.nextElementSibling !== contact) contact.before(calendar);
+      }else if(calendar.parentElement !== desktopHome){
+        desktopHome.append(calendar);
+      }
+      if(focus && document.activeElement !== focus) focus.focus({preventScroll:true});
+    }
+
+    positionCalendar();
+    if(mobile.addEventListener) mobile.addEventListener('change',positionCalendar);
+    else mobile.addListener(positionCalendar);
+  })();
+</script>
+
+<script>
+  /* ===== Kalender pflegen =====
+     Demo-Modus ausschalten, sobald die echten Sperrtage eingetragen sind.
+     Tage und inklusive Zeiträume im Format JJJJ-MM-TT.
+     Alle zukünftigen Tage ohne Sperre werden bei demo:false als verfügbar angezeigt.
+     Empfänger des E-Mail-Links unten im Kontaktbereich anpassen.
+  */
+  const BOOKING = {
+    demo: true,
+    blocked: [
+      // "2027-01-05",
+      // ["2027-01-12", "2027-01-15"]
+    ],
+    updated: "" // Optional: "2026-12-30"
+  };
+
+  (function(){
+    const months = document.getElementById('booking-months');
+    const status = document.getElementById('booking-status');
+    const reset = document.getElementById('booking-reset');
+    const email = document.getElementById('email-booking');
+    const directEmail = document.getElementById('booking-email-direct');
+    const summary = document.getElementById('booking-contact-summary');
+    const note = document.getElementById('booking-note');
+    const recipient = 'mailto:' + atob('c2Fsc2EuamVuc0BnbWFpbC5jb20=');
+    const defaultBody = 'Hallo Jens,\r\n\r\nIch interessiere mich f\u00fcr deine Voice-Over Dienste.\r\n\r\nProjektdetails:\r\n- Art des Projekts: \r\n- Aufnahmeumfang: \r\n- Budget: \r\n- Deadline: \r\n\r\nViele Gr\u00fc\u00dfe';
+    const originalHref = recipient + '?subject=' + encodeURIComponent('Anfrage Voice-Over') + '&body=' + encodeURIComponent(defaultBody);
+    const originalText = email.textContent;
+    email.setAttribute('href', originalHref);
+    const tz = 'Europe/Berlin';
+    const parts = new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const part = type => parts.find(p=>p.type===type).value;
+    const today = part('year')+'-'+part('month')+'-'+part('day');
+    const asDate = key => new Date(key+'T12:00:00Z');
+    const keyOf = date => date.toISOString().slice(0,10);
+    const dateFormat = new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'});
+    const fullFormat = new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const monthFormat = new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',month:'long',year:'numeric'});
+    const days = new Map();
+    const weekday = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+
+    function blocked(key){
+      return BOOKING.blocked.some(item => Array.isArray(item) ? key>=item[0] && key<=item[1] : key===item)
+        || (BOOKING.demo && [5,6,17,18,24].includes(asDate(key).getUTCDate()));
+    }
+    const now = asDate(today);
+    for(let i=0;i<3;i++){
+      const first = new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+i,1,12));
+      const count = new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0,12)).getUTCDate();
+      const month = document.createElement('div'); month.className='booking-month';
+      const heading = document.createElement('h3'); heading.textContent=monthFormat.format(first);
+      const grid = document.createElement('div'); grid.className='booking-grid';
+      month.append(heading,grid); months.append(month);
+      weekday.forEach(w=>{const el=document.createElement('span');el.className='booking-weekday';el.textContent=w;grid.append(el);});
+      for(let j=0;j<(first.getUTCDay()+6)%7;j++){const empty=document.createElement('span');empty.setAttribute('aria-hidden','true');grid.append(empty);}
+      for(let d=1;d<=count;d++){
+        const key=keyOf(new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),d,12)));
+        const state=key<today?'past':blocked(key)?'busy':'free';
+        const label=fullFormat.format(asDate(key))+' – '+({past:'Vergangen',busy:'Nicht verfügbar',free:'Verfügbar'}[state]);
+        const button=document.createElement('button');button.type='button';button.className='booking-day';
+        button.dataset.date=key;button.dataset.state=state;
+        button.setAttribute('aria-label',label);button.title=label;
+        if(state==='free'){button.setAttribute('aria-pressed','false');button.tabIndex=-1;}else{button.setAttribute('aria-disabled','true');button.tabIndex=-1;}
+        const number=document.createElement('span');number.textContent=d;
+        const symbol=document.createElement('span');symbol.className='day-symbol';symbol.setAttribute('aria-hidden','true');symbol.textContent=state==='free'?'✓':state==='busy'?'×':'–';
+        button.append(number,symbol);grid.append(button);days.set(key,button);
+      }
+    }
+
+    if(BOOKING.demo) note.textContent='Beispieldaten · Anfrage unverbindlich';
+    else if(BOOKING.updated) note.textContent+=' Stand: '+dateFormat.format(asDate(BOOKING.updated))+'.';
+
+    let anchor=null, start=null, end=null, awaitingEnd=false, error='', drag=null, suppressClick=false;
+    const free=key=>days.get(key)?.dataset.state==='free';
+    function chooseRange(a,b){
+      const lo=a<b?a:b, hi=a<b?b:a;
+      for(const [key,button] of days){
+        if(key>=lo && key<=hi && button.dataset.state!=='free'){
+          start=end=null; error='Zeitraum enthält nicht verfügbare Tage. Neu wählen.'; return false;
+        }
+      }
+      start=lo;end=hi;error='';return true;
+    }
+    function render(){
+      for(const [key,button] of days){
+        if(free(key)) button.setAttribute('aria-pressed',String(!!start&&key>=start&&key<=end));
+      }
+      status.classList.toggle('is-error',!!error);
+      reset.hidden=!start&&!anchor&&!error;
+      directEmail.hidden=!start;
+      if(!start) directEmail.removeAttribute('href');
+      if(!start){
+        status.textContent=error||'Zeitraum auswählen';
+        status.removeAttribute('aria-label');
+        email.setAttribute('href',originalHref);email.textContent=originalText;email.classList.remove('has-booking');
+        summary.hidden=true;summary.textContent='';return;
+      }
+      const range=dateFormat.format(asDate(start))+(start===end?'':' – '+dateFormat.format(asDate(end)));
+      const count=Math.round((asDate(end)-asDate(start))/86400000)+1;
+      status.textContent=range;
+      status.setAttribute('aria-label','Ausgewählt: '+range+' · '+count+(count===1?' Tag':' Tage')+(awaitingEnd?' · Optional letzten Tag wählen.':''));
+      summary.textContent='Gewünschter Zeitraum: '+range;
+      summary.hidden=false;
+      email.textContent='E-Mail & Buchungsanfrage';email.classList.add('has-booking');
+      const subject='Buchungsanfrage – '+range;
+      const body=['Hallo Jens,','','ich möchte folgenden Zeitraum unverbindlich anfragen:','Gewünschter Zeitraum: '+range,'','Projektdetails:','- Art des Projekts: ','- Aufnahmeumfang: ','- Budget: ','- Deadline: ','','Viele Grüße'].join('\r\n');
+      const mailto=recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      email.setAttribute('href',mailto);
+      directEmail.setAttribute('href',mailto);
+    }
+    function clear(){
+      anchor=start=end=null;awaitingEnd=false;error='';render();
+    }
+    reset.addEventListener('click',clear);
+    months.addEventListener('click',event=>{
+      const button=event.target.closest('.booking-day');
+      if(!button)return;
+      if(suppressClick){suppressClick=false;return;}
+      const key=button.dataset.date;
+      if(!free(key))return;
+      if(awaitingEnd){
+        chooseRange(anchor,key);anchor=null;awaitingEnd=false;
+      }else{
+        anchor=key;awaitingEnd=true;chooseRange(key,key);
+      }
+      render();
+    });
+    // Roving focus avoids forcing keyboard users through every calendar day.
+    const freeButtons=[...days.values()].filter(button=>free(button.dataset.date));
+    function setTabStop(button){
+      if(!button||!free(button.dataset.date))return;
+      freeButtons.forEach(item=>{item.tabIndex=item===button?0:-1;});
+    }
+    setTabStop(freeButtons[0]);
+    months.addEventListener('focusin',event=>{
+      const button=event.target.closest('.booking-day');if(button)setTabStop(button);
+    });
+    months.addEventListener('keydown',event=>{
+      const button=event.target.closest('.booking-day');
+      const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
+      if(!button||!free(button.dataset.date)||!delta)return;
+      event.preventDefault();
+      const date=asDate(button.dataset.date);
+      date.setUTCDate(date.getUTCDate()+delta);
+      let key=keyOf(date);
+      while(days.has(key)&&!free(key)){
+        date.setUTCDate(date.getUTCDate()+Math.sign(delta));key=keyOf(date);
+      }
+      if(free(key)){setTabStop(days.get(key));days.get(key).focus();}
+    });
+    // Desktop drag; normal clicks, taps and keyboard activation use the click handler.
+    months.addEventListener('pointerdown',event=>{
+      const button=event.target.closest('.booking-day');
+      if(event.pointerType!=='mouse'||event.button!==0||!button||!free(button.dataset.date))return;
+      drag={id:event.pointerId,first:button.dataset.date,last:button.dataset.date,moved:false};
+      suppressClick=false;
+    });
+    window.addEventListener('pointermove',event=>{
+      if(!drag||drag.id!==event.pointerId)return;
+      const button=document.elementFromPoint(event.clientX,event.clientY)?.closest('.booking-day');
+      if(!button||!months.contains(button)||button.dataset.date===drag.last)return;
+      drag.last=button.dataset.date;drag.moved=true;
+      anchor=null;awaitingEnd=false;
+      chooseRange(drag.first,drag.last);render();
+    });
+    window.addEventListener('pointerup',event=>{
+      if(!drag||drag.id!==event.pointerId)return;
+      if(drag.moved){suppressClick=true;setTimeout(()=>{suppressClick=false;},0);}
+      drag=null;
+    });
+    window.addEventListener('pointercancel',()=>{drag=null;suppressClick=false;});
+    render();
+  })();
+</script>
+</body>
+</html>

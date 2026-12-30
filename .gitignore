@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Rohdateien und Originalfotos
+IMG_*.jpg
+*.wav
+wav/
+
+# Entwicklungs- und Backup-Dateien
+index_alt.html
+index (2).html
+test.html
+_loeschen/
+
+# Lokale Tools (nicht für den Server)
+booking_manager.py
+__pycache__/
+
+# Claude
+.claude/
