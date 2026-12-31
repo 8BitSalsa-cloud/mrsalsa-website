@@ -4,7 +4,7 @@
 var GALERIE = [
   { type:"image", src:"galerie/03.jpg", caption:"Konzentration",            alt:"Jens Salsa mit Kopfhörern und Mikrofon im Home-Studio bei der Aufnahme" },
   { type:"image", src:"galerie/01.jpg", caption:"Austrian Audio Mikrofon",  alt:"Austrian Audio Kondensatormikrofon auf Stativ im Sprecherstudio" },
-  { type:"image", src:"galerie/04.jpg", caption:"K54 Stadtvampir",          alt:"K54 Stadtvampir – Urbane Hörgeschichten, ein Kunstprojekt. Jens Salsa als Sprecher" },
+  { type:"image", src:"galerie/04.jpg", caption:"Projekt · K54 Stadtvampir", alt:"K54 Stadtvampir – Urbane Hörgeschichten, ein Kunstprojekt. Jens Salsa als Sprecher", link:"https://www.stadtvampir.de" },
   { type:"image", src:"galerie/02.jpg", caption:"Allen & Heath",            alt:"Schwarzweiß-Nahaufnahme eines Allen & Heath Analogmischpults mit Fadern und EQ-Reglern" }
 ];
 
@@ -32,7 +32,8 @@ var GALERIE = [
     if(item.type==='video'){ var b=document.createElement('span'); b.className='car-badge'; b.textContent='Video'; media.appendChild(b); }
     fig.appendChild(media);
     var cap=document.createElement('figcaption');
-    cap.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+(item.caption||'');
+    var capText=item.link?'<a href="'+item.link+'" target="_blank" rel="noopener">'+item.caption+'</a>':(item.caption||'');
+    cap.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+capText;
     fig.appendChild(cap); track.appendChild(fig);
     var d=document.createElement('button'); d.setAttribute('aria-label','Bild '+(i+1));
     d.onclick=function(){ go(i); }; dots.appendChild(d);

@@ -432,6 +432,8 @@
   .car-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 6px rgba(225,91,62,.8)}
   .car-slide figcaption{font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.04em;color:var(--text-muted);margin-top:.7rem}
   .car-slide figcaption span{color:var(--brass);margin-right:.6rem}
+  .car-slide figcaption a{color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(200,155,60,.4)}
+  .car-slide figcaption a:hover{border-bottom-color:var(--brass)}
   .car-nav{display:flex;align-items:center;justify-content:space-between;margin-top:1rem}
   .car-dots{display:flex;gap:.45rem}
   .car-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(243,236,221,.2);transition:all .25s}
