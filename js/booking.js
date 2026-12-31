@@ -28,12 +28,12 @@
    Alle zukünftigen Tage ohne Sperre werden bei demo:false als verfügbar angezeigt.
 */
 const BOOKING = {
-  demo: true,
+  demo: false,
   blocked: [
-    // "2027-01-05",
-    // ["2027-01-12", "2027-01-15"]
+    ["2027-01-16", "2027-01-31"],
+    ["2027-02-10", "2027-02-28"],
   ],
-  updated: "" // Optional: "2026-12-30"
+  updated: "2026-12-31"
 };
 
 (function(){
