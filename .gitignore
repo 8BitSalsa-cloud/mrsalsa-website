@@ -5,6 +5,11 @@
 IMG_*.jpg
 *.wav
 wav/
+*.png
+profile-vampir.jpg
+*_1_201_a.jpeg
+*_4_5005_c.jpeg
+*_1_105_c.jpeg
 
 # Entwicklungs- und Backup-Dateien
 index_alt.html
