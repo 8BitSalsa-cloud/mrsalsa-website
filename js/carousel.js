@@ -2,9 +2,10 @@
    Fotos und Videos in den Ordner "galerie/" legen und hier eintragen.
    type: "image" oder "video" – Videos laufen stumm in Schleife, sobald sie sichtbar sind. */
 var GALERIE = [
-  { type:"image", src:"galerie/01.jpg", caption:"Austrian Audio Mikrofon" },
-  { type:"image", src:"galerie/02.jpg", caption:"Allen & Heath" },
-  { type:"image", src:"galerie/03.jpg", caption:"Konzentration" }
+  { type:"image", src:"galerie/01.jpg", caption:"Austrian Audio Mikrofon",  alt:"Austrian Audio Kondensatormikrofon auf Stativ im Sprecherstudio" },
+  { type:"image", src:"galerie/02.jpg", caption:"Allen & Heath",            alt:"Schwarzweiß-Nahaufnahme eines Allen & Heath Analogmischpults mit Fadern und EQ-Reglern" },
+  { type:"image", src:"galerie/03.jpg", caption:"Konzentration",            alt:"Jens Salsa mit Kopfhörern und Mikrofon im Home-Studio bei der Aufnahme" },
+  { type:"image", src:"galerie/04.jpg", caption:"K54 Stadtvampir",          alt:"K54 Stadtvampir – Urbane Hörgeschichten, ein Kunstprojekt. Jens Salsa als Sprecher" }
 ];
 
 (function(){
@@ -24,7 +25,7 @@ var GALERIE = [
       el=document.createElement('video'); el.muted=true; el.loop=true; el.playsInline=true; el.preload='metadata';
       el.setAttribute('aria-label',item.caption);
     } else {
-      el=document.createElement('img'); el.loading='lazy'; el.alt=item.caption||'';
+      el=document.createElement('img'); el.loading='lazy'; el.alt=item.alt||item.caption||'';
     }
     el.addEventListener('error',function(){ placeholder(media,item,i); });
     el.src=item.src; media.appendChild(el);
