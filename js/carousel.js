@@ -3,7 +3,7 @@
    type: "image" oder "video" – Videos laufen stumm in Schleife, sobald sie sichtbar sind. */
 var GALERIE = [
   { type:"image", src:"galerie/01.jpg", caption:"Austrian Audio Mikrofon" },
-  { type:"image", src:"galerie/02.jpg", caption:"Das Studio-Rack" }
+  { type:"image", src:"galerie/02.jpg", caption:"Analog Mixing" }
 ];
 
 (function(){
