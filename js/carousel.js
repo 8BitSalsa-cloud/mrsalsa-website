@@ -2,8 +2,8 @@
    Fotos und Videos in den Ordner "galerie/" legen und hier eintragen.
    type: "image" oder "video" – Videos laufen stumm in Schleife, sobald sie sichtbar sind. */
 var GALERIE = [
-  { type:"image", src:"galerie/01.jpg", caption:"Das Studio" },
-  { type:"image", src:"galerie/02.jpg", caption:"Arturia KeyLab 49" }
+  { type:"image", src:"galerie/01.jpg", caption:"Das Studio-Rack" },
+  { type:"image", src:"galerie/02.jpg", caption:"Austrian Audio Mikrofon" }
 ];
 
 (function(){
